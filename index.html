@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora CUS</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #0d47a1;
+        color: white;
+        text-align: center;
+    }
+    .container {
+        background: #1565c0;
+        padding: 20px;
+        border-radius: 10px;
+        width: 300px;
+        margin: 50px auto;
+    }
+    input {
+        width: 60px;
+        text-align: center;
+    }
+    .total {
+        margin-top: 20px;
+        font-size: 20px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Calculadora CUS</h2>
+
+    <p>Bandagem (1000)  
+    <input type="number" id="bandagem" value="0" oninput="calcular()"></p>
+
+    <p>Kit Médico (1300)  
+    <input type="number" id="kit" value="0" oninput="calcular()"></p>
+
+    <p>Calmante (1250)  
+    <input type="number" id="calmante" value="0" oninput="calcular()"></p>
+
+    <p>Tratamento (500)  
+    <input type="number" id="tratamento" value="0" oninput="calcular()"></p>
+
+    <div class="total">
+        Total: $<span id="total">0</span>
+    </div>
+</div>
+
+<script>
+function calcular() {
+    let bandagem = document.getElementById('bandagem').value * 1000;
+    let kit = document.getElementById('kit').value * 1300;
+    let calmante = document.getElementById('calmante').value * 1250;
+    let tratamento = document.getElementById('tratamento').value * 500;
+
+    let total = bandagem + kit + calmante + tratamento;
+
+    document.getElementById('total').innerText = total;
+}
+</script>
+
+</body>
+</html>
